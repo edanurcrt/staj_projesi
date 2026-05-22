@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raporlama Ekranı</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+        <div class="page-header header-flex">
+    <div>
+        <h1>Raporlama Ekranı</h1>
+        <p>Müdürlüklere ait raporları görüntüleyebilirsiniz.</p>
+    </div>
+
+    <div class="user-menu">
+
+    <button class="user-button" onclick="toggleUserMenu()">
+        👤 {{ session["username"] }} ▼
+    </button>
+
+    <div class="user-dropdown" id="user-dropdown">
+        <a href="/profil">Kullanıcı Bilgileri</a>
+        <a href="/logout">Çıkış Yap</a>
+    </div>
+    </div>
+
+</div>
+
+        <div class="main-layout">
+            <div class="sidebar-card">
+                <h3>Müdürlükler</h3>
+                <div id="mudurluk-listesi"></div>
+            </div>
+
+            <div class="main-content">
+                <div class="top-card">
+                    <h2 id="secili-mudurluk-baslik">Rapor Listesi</h2>
+                </div>
+
+                <div class="table-card">
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Rapor ID</th>
+                                    <th>Rapor Adı</th>
+                                    <th>Rapor Kodu</th>
+                                    <th>Durum</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rapor-body">
+                                <tr>
+                                    <td colspan="4" class="empty-row">Lütfen soldan bir müdürlük seçiniz.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="detail-card" id="rapor-detay-karti" style="display: none;">
+                    <div class="detail-header">
+                        <h2 id="detay-baslik">Rapor Detayı</h2>
+                    </div>
+
+                    <div class="detail-info">
+                        <div class="info-box">
+                            <span class="info-title">Rapor Kodu</span>
+                            <span id="detay-rapor-kodu" class="info-value">-</span>
+                        </div>
+
+                        <div class="info-box">
+                            <span class="info-title">Toplam Kayıt</span>
+                            <span id="detay-toplam-kayit" class="info-value">0</span>
+                        </div>
+
+                        <div class="info-box">
+                            <span class="info-title">Aktif Kayıt</span>
+                            <span id="detay-aktif-kayit" class="info-value">0</span>
+                        </div>
+
+                        <div class="info-box">
+                            <span class="info-title">Pasif Kayıt</span>
+                            <span id="detay-pasif-kayit" class="info-value">0</span>
+                        </div>
+                    </div>
+
+                    <div class="chart-grid">
+                        <div class="chart-card">
+                            <h3>Durum Dağılımı</h3>
+                            <canvas id="durumChart"></canvas>
+                        </div>
+
+                        <div class="chart-card">
+                            <h3>Döneme Göre Değer</h3>
+                            <canvas id="donemChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="detail-table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Kayıt No</th>
+                                    <th>Açıklama</th>
+                                    <th>Tarih</th>
+                                    <th>Durum</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rapor-detay-body">
+                                <tr>
+                                    <td colspan="4" class="empty-row">Lütfen bir rapor seçiniz.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="detail-actions">
+                        <div class="dropdown">
+                            <button type="button" class="action-btn" onclick="toggleDropdown(event)">
+                                İndir
+                            </button>
+
+                            <div id="dropdown-menu" class="dropdown-menu">
+                                <div onclick="indir('excel')">Excel</div>
+                                <div onclick="indir('pdf')">PDF</div>
+                                <div onclick="indir('word')">Word</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+
+</body>
+</html>

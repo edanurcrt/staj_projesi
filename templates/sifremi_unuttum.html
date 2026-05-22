@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Şifre Yenileme</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="login-page"></body>
+
+<div class="profil-kart">
+    <h2>Şifre Yenileme</h2>
+
+    <p style="margin-bottom: 20px;">
+        Şifrenizi yenilemek için kayıtlı e-posta adresinizi giriniz.
+    </p>
+
+    {% if error %}
+        <p style="color: red; margin-bottom: 15px;">{{ error }}</p>
+    {% endif %}
+
+    {% if success %}
+        <p style="color: green; margin-bottom: 15px;">{{ success }}</p>
+    {% endif %}
+
+    <form method="POST" action="/sifremi-unuttum">
+        <input type="email" name="email" placeholder="E-posta adresi" required>
+        <button type="submit">Şifre Yenileme Bağlantısı Gönder</button>
+    </form>
+
+    <a href="/login" class="geri-btn">Giriş Ekranına Dön</a>
+</div>
+
+</body>
+</html>

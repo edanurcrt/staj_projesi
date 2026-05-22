@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Kullanıcı Bilgileri</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="login-page">
+
+<div class="profil-kart">
+
+    <h2>Kullanıcı Bilgileri</h2>
+    <div class="profil-item">
+        <strong>Kullanıcı Adı:</strong>
+        {{ session["username"] }}
+    </div>
+
+    <div class="profil-item">
+        <strong>E-posta:</strong>
+        {{ session["email"] }}
+    </div>
+
+    <div class="profil-item">
+        <strong>Rol:</strong>
+        {{ session["role"] }}
+    </div>
+
+    <div class="profil-item">
+        <strong>Birim:</strong>
+        {{ session["department"] }}
+    </div>
+
+  <div class="profil-actions">
+    <a href="/" class="geri-btn">
+        Panele Dön
+    </a>
+</div>
+
+</div>
+
+</body>
+</html>

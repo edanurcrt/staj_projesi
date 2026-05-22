@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Kayıt Ol</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="login-page"></body>
+
+<div class="login-kart">
+    <h2>Kayıt Ol</h2>
+
+    {% if error %}
+        <p style="color: red; margin-bottom: 10px;">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST" action="/register">
+        <input type="text" name="username" placeholder="Kullanıcı Adı" required>
+        <input type="email" name="email" placeholder="E-posta" required>
+        <select name="department" required>
+
+    <option value="">
+        Birim Seçiniz
+    </option>
+
+    <option>Afet İşleri Müdürlüğü</option>
+    <option>Akıllı Şehir ve Kent Bilgi Sistemleri Müdürlüğü</option>
+    <option>Araştırma ve Geliştirme Müdürlüğü</option>
+    <option>Basın Yayın ve Halkla İlişkiler Müdürlüğü</option>
+    <option>Bilgi İşlem Müdürlüğü</option>
+    <option>Destek Hizmetleri Müdürlüğü</option>
+    <option>Emlak ve İstimlak Müdürlüğü</option>
+    <option>Fen İşleri Müdürlüğü</option>
+    <option>Hukuk İşleri Müdürlüğü</option>
+    <option>İnsan Kaynakları ve Eğitim Müdürlüğü</option>
+    <option>İmar ve Şehircilik Müdürlüğü</option>
+    <option>İşletme ve İştirakler Müdürlüğü</option>
+    <option>Kadın ve Aile Hizmetleri Müdürlüğü</option>
+    <option>Kültür İşleri Müdürlüğü</option>
+    <option>Mali Hizmetler Müdürlüğü</option>
+    <option>Muhtarlık İşleri Müdürlüğü</option>
+    <option>Park ve Bahçeler Müdürlüğü</option>
+    <option>Ruhsat ve Denetim Müdürlüğü</option>
+    <option>Sağlık İşleri Müdürlüğü</option>
+    <option>Sosyal Yardım İşleri Müdürlüğü</option>
+    <option>Spor İşleri Müdürlüğü</option>
+    <option>Strateji Geliştirme Müdürlüğü</option>
+    <option>Temizlik İşleri Müdürlüğü</option>
+    <option>Teftiş Kurulu Müdürlüğü</option>
+    <option>Ulaşım Hizmetleri Müdürlüğü</option>
+    <option>Veteriner İşleri Müdürlüğü</option>
+    <option>Yapı Kontrol Müdürlüğü</option>
+    <option>Yazı İşleri Müdürlüğü</option>
+    <option>Zabıta Müdürlüğü</option>
+
+</select>
+
+        <input type="password" name="password" placeholder="Şifre" required>
+        <input type="password" name="password_repeat" placeholder="Şifre Tekrar" required>
+        <button type="submit">Kayıt Ol</button>
+    </form>
+
+    <a href="/login" class="forgot-link">Zaten hesabım var</a>
+</div>
+
+</body>
+</html>
